@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Job Application Form · Mini Project</title>
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Custom CSS (overrides / adds to Bootstrap) -->
+    <style>
+        body {
+            background-color: #f8f9fa;
+            font-family: 'Segoe UI', Arial, sans-serif;
+            padding: 2rem 1rem;
+        }
+        .container {
+            max-width: 900px;
+            background: white;
+            border-radius: 1rem;
+            box-shadow: 0 0.5rem 1rem rgba(0,0,0,0.1);
+            padding: 2rem;
+        }
+        h1 {
+            color: #0d6efd;
+            font-weight: 600;
+            margin-bottom: 1.5rem;
+            border-bottom: 3px solid #0d6efd;
+            padding-bottom: 0.5rem;
+        }
+        fieldset {
+            border: 2px solid #0d6efd;
+            border-radius: 0.75rem;
+            padding: 1.5rem;
+            margin-bottom: 2rem;
+            background-color: #ffffff;
+        }
+        legend {
+            background-color: #0d6efd;
+            color: white;
+            font-weight: bold;
+            padding: 0.5rem 1.2rem;
+            border-radius: 2rem;
+            width: auto;
+            margin-left: 1rem;
+            margin-bottom: 0;
+            font-size: 1.2rem;
+            border: 1px solid #0a58ca;
+        }
+        .form-label {
+            font-weight: 600;
+            color: #0d6efd;
+        }
+        .form-control, .form-select {
+            border-radius: 0.5rem;
+            border: 1px solid #ced4da;
+            transition: border-color 0.2s, box-shadow 0.2s;
+        }
+        .form-control:focus, .form-select:focus {
+            border-color: #0d6efd;
+            box-shadow: 0 0 0 0.2rem rgba(13,110,253,0.25);
+        }
+        .form-check-input:checked {
+            background-color: #0d6efd;
+            border-color: #0d6efd;
+        }
+        .btn-primary {
+            background-color: #0d6efd;
+            border: none;
+            padding: 0.6rem 2rem;
+            font-weight: 600;
+            border-radius: 2rem;
+        }
+        .btn-primary:hover {
+            background-color: #0b5ed7;
+        }
+        .btn-secondary {
+            background-color: #6c757d;
+            border: none;
+            padding: 0.6rem 2rem;
+            font-weight: 600;
+            border-radius: 2rem;
+        }
+        .btn-secondary:hover {
+            background-color: #5c636a;
+        }
+        hr {
+            border: 1px dashed #0d6efd;
+            opacity: 0.5;
+        }
+        /* small spacing for checkboxes group */
+        .checkbox-group {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+        .checkbox-group .form-check {
+            margin-right: 1rem;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1 class="text-center">📋 Job Application Form</h1>
+        <p class="text-muted text-center mb-4">Please fill in all required fields. (<span class="text-danger">*</span> mandatory)</p>
+
+        <!-- 
+            ============================================================
+            EXERCISE 1: Contact form (username, email, telephone) 
+            is embedded in the Personal Information section below.
+            EXERCISE 2: Checkboxes for job positions appear in 
+            "Area(s) of Interest" (Account Executive, Business Dev, etc.)
+            EXERCISE 3: Drop‑down, radio (relocate), submit & reset 
+            are all included in the respective sections.
+            The mini project combines all requirements plus extras.
+            ============================================================
+        -->
+
+        <form onsubmit="return validateForm()" novalidate>
+            <!-- SECTION 1: PERSONAL INFORMATION (Exercise 1 + address) -->
+            <fieldset>
+                <legend>🧑 Personal Information</legend>
+                <div class="mb-3">
+                    <label for="fullName" class="form-label">Full name <span class="text-danger">*</span></label>
+                    <input type="text" class="form-control" id="fullName" name="fullName" placeholder="e.g. John Doe">
+                </div>
+                <div class="mb-3">
+                    <label for="email" class="form-label">Email address <span class="text-danger">*</span></label>
+                    <input type="email" class="form-control" id="email" name="email" placeholder="name@example.com">
+                </div>
+                <div class="mb-3">
+                    <label for="telephone" class="form-label">Telephone number <span class="text-danger">*</span></label>
+                    <input type="tel" class="form-control" id="telephone" name="telephone" placeholder="+1 234 567 890">
+                </div>
+                <div class="mb-3">
+                    <label for="address" class="form-label">Physical address</label>
+                    <textarea class="form-control" id="address" name="address" rows="2" placeholder="Street, city, postal code"></textarea>
+                </div>
+            </fieldset>
+
+            <!-- SECTION 2: POSITION INFORMATION (Exercise 3 drop‑down + radio for employment type) -->
+            <fieldset>
+                <legend>💼 Position Information</legend>
+                <div class="mb-3">
+                    <label for="jobTitle" class="form-label">Desired job title</label>
+                    <select class="form-select" id="jobTitle" name="jobTitle">
+                        <option value="" selected disabled>-- Select a title --</option>
+                        <option value="account_executive">Account Executive</option>
+                        <option value="business_dev">Business Development</option>
+                        <option value="inside_sales">Inside Sales</option>
+                        <option value="sales_manager">Sales Manager</option>
+                        <option value="vp_sales">VP Sales</option>
+                    </select>
+                </div>
+                <div class="mb-3">
+                    <label class="form-label d-block">Employment type</label>
+                    <div class="form-check form-check-inline">
+                        <input class="form-check-input" type="radio" name="employmentType" id="partTimeContract" value="Part-time contract">
+                        <label class="form-check-label" for="partTimeContract">Part‑time contract</label>
+                    </div>
+                    <div class="form-check form-check-inline">
+                        <input class="form-check-input" type="radio" name="employmentType" id="partTimePerm" value="Part-time permanent">
+                        <label class="form-check-label" for="partTimePerm">Part‑time permanent</label>
+                    </div>
+                    <div class="form-check form-check-inline">
+                        <input class="form-check-input" type="radio" name="employmentType" id="fullTimeContract" value="Full-time contract">
+                        <label class="form-check-label" for="fullTimeContract">Full‑time contract</label>
+                    </div>
+                    <div class="form-check form-check-inline">
+                        <input class="form-check-input" type="radio" name="employmentType" id="fullTimePerm" value="Full-time permanent">
+                        <label class="form-check-label" for="fullTimePerm">Full‑time permanent</label>
+                    </div>
+                </div>
+            </fieldset>
+
+            <!-- SECTION 3: AREA(S) OF INTEREST (Exercise 2 checkboxes) -->
+            <fieldset>
+                <legend>🎯 Area(s) of Interest <span class="text-danger">*</span></legend>
+                <div class="checkbox-group">
+                    <div class="form-check">
+                        <input class="form-check-input" type="checkbox" name="interest" value="Account Executive" id="interestAE">
+                        <label class="form-check-label" for="interestAE">Account Executive</label>
+                    </div>
+                    <div class="form-check">
+                        <input class="form-check-input" type="checkbox" name="interest" value="Business Development" id="interestBD">
+                        <label class="form-check-label" for="interestBD">Business Development</label>
+                    </div>
+                    <div class="form-check">
+                        <input class="form-check-input" type="checkbox" name="interest" value="Inside Sales" id="interestIS">
+                        <label class="form-check-label" for="interestIS">Inside Sales</label>
+                    </div>
+                    <div class="form-check">
+                        <input class="form-check-input" type="checkbox" name="interest" value="Sales Manager" id="interestSM">
+                        <label class="form-check-label" for="interestSM">Sales Manager</label>
+                    </div>
+                    <div class="form-check">
+                        <input class="form-check-input" type="checkbox" name="interest" value="VP Sales" id="interestVP">
+                        <label class="form-check-label" for="interestVP">VP Sales</label>
+                    </div>
+                </div>
+                <small class="text-muted">Select at least one area.</small>
+            </fieldset>
+
+            <!-- SECTION 4: RELOCATION (Exercise 3 radio) -->
+            <fieldset>
+                <legend>🚚 Willingness to Relocate</legend>
+                <div class="form-check form-check-inline">
+                    <input class="form-check-input" type="radio" name="relocate" id="relocateYes" value="Yes">
+                    <label class="form-check-label" for="relocateYes">Yes</label>
+                </div>
+                <div class="form-check form-check-inline">
+                    <input class="form-check-input" type="radio" name="relocate" id="relocateNo" value="No" checked>
+                    <label class="form-check-label" for="relocateNo">No</label>
+                </div>
+            </fieldset>
+
+            <!-- SECTION 5: ADDITIONAL MESSAGE (textarea) -->
+            <fieldset>
+                <legend>📝 Additional Message</legend>
+                <div class="mb-3">
+                    <label for="message" class="form-label">Why are you suitable for this role?</label>
+                    <textarea class="form-control" id="message" name="message" rows="4" placeholder="Briefly describe your motivation..."></textarea>
+                </div>
+            </fieldset>
+
+            <!-- FORM CONTROLS (submit & reset) Exercise 3 -->
+            <div class="d-flex justify-content-center gap-3 mt-4">
+                <button type="submit" class="btn btn-primary px-5">Submit Application</button>
+                <button type="reset" class="btn btn-secondary px-5">Reset</button>
+            </div>
+        </form>
+
+        <hr>
+        <p class="text-muted text-center small mt-3">© Mini Project — HTML Forms, CSS, Bootstrap & JavaScript</p>
+    </div>
+
+    <!-- JavaScript validation (Exercise 4 / mini project) -->
+    <script>
+        function validateForm() {
+            // Get form fields
+            const fullName = document.getElementById('fullName').value.trim();
+            const email = document.getElementById('email').value.trim();
+            const telephone = document.getElementById('telephone').value.trim();
+            
+            // Check empty fields (Exercise requirement)
+            if (fullName === '') {
+                alert('❌ Full name is required.');
+                return false;
+            }
+            if (email === '') {
+                alert('❌ Email address is required.');
+                return false;
+            }
+            if (telephone === '') {
+                alert('❌ Telephone number is required.');
+                return false;
+            }
+
+            // Check that at least one area of interest checkbox is selected
+            const interests = document.querySelectorAll('input[name="interest"]:checked');
+            if (interests.length === 0) {
+                alert('❌ Please select at least one area of interest.');
+                return false;
+            }
+
+            // Optional: simple email format check (not required but user-friendly)
+            const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            if (!emailPattern.test(email)) {
+                alert('❌ Please enter a valid email address (e.g., name@domain.com).');
+                return false;
+            }
+
+            // If all validations pass
+            alert('✅ Form submitted successfully! (Demo – no data sent to server)');
+            return true;  // In a real scenario, returning true would submit the form.
+                         // Here we prevent actual submission because action is not set.
+                         // You can change to return false if you want to stay on the page.
+        }
+    </script>
+    <!-- Optional: prevent actual page reload on submit (since no action) -->
+    <script>
+        // Prevent default submission for demonstration, but keep validation
+        document.querySelector('form').addEventListener('submit', function(e) {
+            if (!validateForm()) {
+                e.preventDefault();
+            } else {
+                e.preventDefault(); // remove this line if you want to allow submission to a server
+                // alert is already shown in validateForm
+            }
+        });
+    </script>
+</body>
+</html>
